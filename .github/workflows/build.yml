@@ -25,11 +25,13 @@ jobs:
         with: { node-version: 20 }
       - uses: actions/setup-java@v4
         with: { distribution: 'temurin', java-version: '17' }
+      - uses: android-actions/setup-android@v3
       - run: |
           npm install
           npx cap add android
           npx cap sync android
       - run: |
+          pip install pillow
           python3 -c "from PIL import Image; import glob; img=Image.open('build/icon.png'); [img.resize(Image.open(p).size, Image.LANCZOS).save(p) for p in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher*.png')]"
       - run: |
           cd android && chmod +x gradlew && ./gradlew assembleDebug
